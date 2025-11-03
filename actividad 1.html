@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carnaval - Unidad Educativa Copacabana</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8fafc;
+      color: #1f2a44;
+    }
+
+    header {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      background-color: #2b3a5b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    nav a, .lang-select {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      transition: background 0.3s;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    nav a:hover, .lang-select:hover {
+      background-color: #d4af37;
+      color: #1f2a44;
+      border-radius: 6px;
+    }
+
+    main {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    main img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #1f2a44;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    footer {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Carnaval - Unidad Educativa Técnico Humanístico Copacabana</h1>
+  </header>
+
+  <nav>
+    <a href="index.html" id="nav-inicio">🏠 Inicio</a>
+    <select class="lang-select" id="language">
+      <option value="es">🇧🇴 Español</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ay">🇧🇴 Aymara</option>
+    </select>
+  </nav>
+
+  <main>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjYYoFJ2dOotQKLZipPyDctv8ITPLNCK0dOw&s" alt="Carnaval">
+    <h2 id="titulo-actividad">Carnaval</h2>
+    <p id="texto-actividad">
+      La celebración del Carnaval en la Unidad Educativa Técnico Humanístico Copacabana es una de las actividades más alegres y coloridas del año.
+      En esta fecha tan alegre iniciamos con la challa de las aulas de la unidad educativa, manifestando un buen año de escolaridad y que todos apueben con exito.
+      Seguido de la challa salimos en una farandula bailando la danza Puna vistiendo la ropa tipica de esta danza, bailando en parejas con alegria. 
+    </p>
+  </main>
+
+  <footer>
+    <p id="footer-texto">© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // 🗂️ Traducciones
+    const translations = {
+      es: {
+        titulo: "Carnaval - Unidad Educativa Técnico Humanístico Copacabana",
+        "nav-inicio": "🏠 Inicio",
+        "titulo-actividad": "Carnaval",
+        "texto-actividad": "La celebración del Carnaval en la Unidad Educativa Técnico Humanístico Copacabana es una de las actividades más alegres y coloridas del año. En esta fecha tan alegre iniciamos con la challa de las aulas de la unidad educativa, manifestando un buen año de escolaridad y que todos apueben con exito. Seguido de la challa salimos en una farandula bailando la danza Puna vistiendo la ropa tipica de esta danza, bailando en parejas con alegria.",
+        "footer-texto": "© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados"
+      },
+      en: {
+        titulo: "Carnival - Copacabana Technical Humanistic Educational Unit",
+        "nav-inicio": "🏠 Home",
+        "titulo-actividad": "Carnival",
+        "texto-actividad": "The Carnival celebration at the Copacabana Technical and Humanistic Educational Unit is one of the most joyful and colorful activities of the year. On this festive day, we begin with a ritual offering (challa) in the classrooms of the school, wishing everyone a successful academic year and that all students pass their exams. Following the offering, we parade through the streets in a procession, dancing the Puna dance in traditional costumes, joyfully dancing in pairs.",
+        "footer-texto": "© 2025 Copacabana Technical Humanistic Educational Unit | All rights reserved"
+      },
+      ay: {
+        titulo: "Anata - Copacabana Técnica Humanística Yatichawi Uta",
+        "nav-inicio": "🏠 Qalltaña",
+        "titulo-actividad": "Carnaval ukax mä jach’a uñacht’äwiwa",
+        "texto-actividad": "Unidad Educativa Técnica y Humanística de Copacabana ukan Carnaval jach’a phunchhawix mä kusiskañ ukhamarak saminakan lurawipat maynïriwa. Aka jach’a phunchhäwi urunxa, yatiqañ utan yatiqañ utanakapan mä ritual luqtäwi (challa) ukamp qalltapxtanxa, taqiniruw yatiqañ marax suma yatiqañapataki, ukhamarak taqpach yatiqirinakan examenanakapan pasapxañapataki. Uka luqtañ arktasa, mä procesión ukan callinakan desfile lurapxta, nayra isimp isthapt’ataw Puna thuqt’äw thuqt’apxta, kusisiñampiw panin thuqt’apxta.",
+        "footer-texto": "© 2025 Copacabana Técnica Humanística Yatichawi Uta | Taqpach ch’amanani"
+      }
+    };
+
+    const languageSelect = document.getElementById("language");
+
+    // 🔄 Detectar idioma guardado y aplicarlo
+    const savedLang = localStorage.getItem("selectedLanguage") || "es";
+    languageSelect.value = savedLang;
+    applyLanguage(savedLang);
+
+    // 📦 Guardar idioma al cambiar
+    languageSelect.addEventListener("change", (e) => {
+      const lang = e.target.value;
+      localStorage.setItem("selectedLanguage", lang);
+      applyLanguage(lang);
+    });
+
+    // 🔤 Función para cambiar idioma
+    function applyLanguage(lang) {
+      for (const id in translations[lang]) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = translations[lang][id];
+      }
+      document.title = translations[lang].titulo;
+    }
+  </script>
+</body>
+</html>

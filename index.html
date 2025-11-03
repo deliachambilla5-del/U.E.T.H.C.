@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unidad Educativa Técnico Humanístico Copacabana</title>
+<style>
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    scroll-behavior: smooth; 
+  }
+
+  body { 
+    font-family: "Poppins", sans-serif; 
+    background-color: #eef2f6; 
+    color: #1f2a44; 
+  }
+
+  header { 
+    background-color: #1f2a44; 
+    color: white; padding: 20px; 
+    text-align: center; 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+  }
+
+  header h1 { 
+    font-size: 1.8em; 
+    margin-bottom: 5px; 
+    letter-spacing: 1px; 
+  }
+
+  nav { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    background-color: #2b3a5b; 
+    flex-wrap: wrap; 
+    gap: 10px; 
+    padding: 10px; 
+  }
+
+  nav a, .lang-select { 
+    color: white; 
+    text-decoration: none; 
+    padding: 10px 16px; 
+    transition: background 0.3s; 
+    border: none; 
+    background: transparent; 
+    cursor: pointer; 
+    font-size: 1em; 
+  }
+
+  nav a:hover, .lang-select:hover { 
+    background-color: #d4af37; 
+    color: #1f2a44; 
+    border-radius: 6px; 
+  }
+
+  section { 
+    text-align: center; 
+    padding: 60px 100px; 
+  }
+
+  /* INICIO */
+  #inicio { 
+    background: url('https://scontent.flpb1-1.fna.fbcdn.net/v/t39.30808-6/482030058_620625320726637_3650315618577562479_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=86c6b0&_nc_ohc=qbwd-ewcTPQQ7kNvwGiw2GE&_nc_oc=Adn5eyzODSJ5PvOJpCyRDhQt8IleVaC_OG0Msy1xb4pK7p_gq1q7IzQHytjdPL7X44OoWC6LGf4yBc8koYQZyXjk&_nc_zt=23&_nc_ht=scontent.flpb1-1.fna&_nc_gid=SnPssD6Oh3MvQ6Jpbl_AYA&oh=00_AfhYNrM8C7K4TmeNi-J6BRoNBaPt2_l7XWixNGARGXB13g&oe=690DE4EC') center/cover no-repeat; 
+    color: white; 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6); 
+  }
+
+  #inicio h2 { 
+    font-size: 2.5em; 
+    margin-bottom: 15px; 
+  }
+
+  #inicio p { 
+    font-size: 1.2em; 
+    max-width: 700px; 
+    margin: 0 auto; 
+  }
+
+  /* ACTIVIDADES */
+  #actividades { 
+    background-color: #ffffff; 
+    padding: 80px 40px; 
+    position: relative; 
+  }
+
+  #actividades h2 { 
+    font-size: 2em; 
+    margin-bottom: 30px; 
+    color: #1f2a44; 
+  }
+
+  .carousel-container { 
+    display: flex; 
+    align-items: center; 
+    position: relative; 
+  }
+
+  .menu-grid { 
+    display: flex; 
+    gap: 25px; 
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+  }
+
+  .menu-grid::-webkit-scrollbar {
+    height: 10px;
+  }
+  .menu-grid::-webkit-scrollbar-thumb {
+    background-color: rgba(31,42,68,0.5);
+    border-radius: 10px;
+  }
+
+  .actividad { 
+    flex: 0 0 auto; 
+    width: 280px;
+    background-color: #f0f4fa; 
+    border-radius: 15px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+    text-decoration: none; 
+    color: #1f2a44; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+  }
+
+  .actividad:hover { 
+    transform: translateY(-8px); 
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25); 
+    background-color: #dce7f7; 
+  }
+
+  .actividad img { 
+    width: 100%; 
+    height: 140px; 
+    object-fit: cover; 
+    border-top-left-radius: 15px; 
+    border-top-right-radius: 15px; 
+  }
+
+  .actividad h3 { 
+    font-size: 1.1em; 
+    margin: 10px 0 5px; 
+  }
+
+  .precio { 
+    display: inline-block; 
+    background-color: #1f2a44; 
+    color: #fff; 
+    padding: 5px 12px; 
+    border-radius: 8px; 
+    margin-bottom: 12px; 
+    font-size: 0.9em; 
+  }
+
+  /* BOTONES DEL CARRUSEL */
+  .carousel-btn { 
+    position: absolute; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    background-color: rgba(31,42,68,0.7); 
+    color: white; 
+    border: none; 
+    padding: 10px; 
+    border-radius: 50%; 
+    cursor: pointer; 
+    z-index: 10; 
+    font-size: 1.2em; 
+  }
+
+  .carousel-btn:hover { 
+    background-color: #d4af37; 
+    color: #1f2a44; 
+  }
+
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  /* NOSOTROS */
+  #nosotros { 
+    background-color: #f9f9fb; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 50px; 
+    padding: 60px 10%; 
+    flex-wrap: wrap; 
+    text-align: column;
+    flex-direction: column;
+  }
+
+  #nosotros img { 
+    width: 100%;
+    max-width: 400px; 
+    border-radius: 40px; 
+    object-fit: cover; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    margin-bottom: 20px;
+  }
+
+  #nosotros .texto { 
+    flex: 1;
+    line-height: 1.8; 
+    font-size: 1.05em; 
+  }
+
+  /* UBICACIÓN */
+  #ubicacion { 
+    background-color: #e5ebf5; 
+    height: 100vh; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+  }
+
+  iframe { 
+    border: 0; 
+    width: 90%; 
+    height: 70vh; 
+    border-radius: 15px; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.2); 
+  }
+
+  /* FOOTER */
+  footer { 
+    background-color: #1f2a44; 
+    color: white; 
+    text-align: center; 
+    padding: 15px; 
+    font-size: 0.9em; 
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    #nosotros { 
+      flex-direction: column; 
+      text-align: center; 
+    }
+
+    #nosotros img { 
+      max-width: 300px; 
+    }
+
+    #inicio h2 { font-size: 2em; }
+    #inicio p { font-size: 1em; }
+  }
+
+  /* BOTÓN WHATSAPP */
+  .whatsapp-float { 
+    position: fixed; 
+    width: 60px; 
+    height: 60px; 
+    bottom: 20px; 
+    right: 20px; 
+    background-color: #25d366; 
+    border-radius: 50%; 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3); 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    z-index: 999; 
+    transition: transform 0.3s, box-shadow 0.3s; 
+  }
+
+  .whatsapp-float:hover { 
+    transform: scale(1.1); 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4); 
+  }
+
+  .whatsapp-float img { 
+    width: 40px; height: 40px; 
+  }
+
+</style>
+</head>
+<body>
+<header>
+  <h1 id="titulo">Unidad Educativa Técnico Humanístico Copacabana</h1>
+  <p id="subtitulo">Formando líderes con valores, conocimiento y compromiso con su comunidad</p>
+</header>
+
+<nav>
+  <a href="#inicio" data-es="Inicio" data-en="Home" data-ay="Qallta">Inicio</a>
+  <a href="#actividades" data-es="Actividades" data-en="Activities" data-ay="Lurawinaka">Actividades</a>
+  <a href="#nosotros" data-es="Sobre Nosotros" data-en="About Us" data-ay="Jiwasanakataki">Sobre Nosotros</a>
+  <a href="#ubicacion" data-es="Ubicación" data-en="Location" data-ay="Uñtawi">Ubicación</a>
+  <select class="lang-select" id="language">
+    <option value="es">🇧🇴 Español</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="ay">🇧🇴 Aymara</option>
+  </select>
+</nav>
+
+<!-- INICIO -->
+<section id="inicio">
+  <h2 id="inicio-titulo" data-es="Bienvenidos a la Unidad Educativa Técnico Humanístico Copacabana" data-en="Welcome to the Copacabana Technical and Humanistic Educational Unit" data-ay="Copacabana Yatichawi Uta Técnica Humanística ukax qalltaña">Bienvenidos a la Unidad Educativa Técnico Humanístico Copacabana</h2>
+  <p id="inicio-texto" data-es="Una institución dedicada a la formación integral de nuestros estudiantes..." data-en="An institution dedicated to the holistic development of our students..." data-ay="Ukax yatichirinakaru taqpach ch’amanchaspa...">Una institución dedicada a la formación integral de nuestros estudiantes...</p>
+</section>
+
+<!-- ACTIVIDADES -->
+<section id="actividades">
+  <h2 id="actividades-titulo" data-es="Actividades en Fechas Importantes" data-en="Activities on Important Dates" data-ay="Lurawinaka uka mara phuqhawinaka">Actividades en Fechas Importantes</h2>
+  
+  <div class="carousel-container">
+    <button class="carousel-btn prev">&#10094;</button>
+    <div class="menu-grid" id="carousel">
+      <a href="actividad 1.html" class="actividad" data-es-title="Carnaval" data-en-title="Carnival" data-ay-title="Carnaval ukax mä jach’a uñacht’äwiwa">
+        <img src="https://boliviaemprende.com/wp-content/uploads/2015/02/carnaval-bolivia-2015.jpg" alt="Carnaval">
+        <h3>Carnaval</h3>
+        <span class="fecha">12 FEB</span>
+      </a>
+      <a href="actividad 2.html" class="actividad" data-es-title="Aniversario de la U.E.T.H.C." data-en-title="Anniversary of the U.E.T.H.C." data-ay-title="Aniversario ukax U.E.T.H.C.">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLVGFgU9Ry_n-sP70sAi6pVDuLr2V3Q2n9vA&s" alt="Aniversario">
+        <h3>Aniversario de la U.E.T.H.C.</h3>
+        <span class="fecha">12 MAR</span>
+      </a>
+      <a href="actividad 3.html" class="actividad" data-es-title="Dia del Padre" data-en-title="Father's Day" data-ay-title="Awkin Urupa">
+        <img src="https://i.ytimg.com/vi/oSjk5FvhKzw/sddefault.jpg" alt="dia del padre">
+        <h3>Dia del Padre</h3>
+        <span class="fecha">19 MAR</span>
+      </a>
+      <a href="actividad 4.html" class="actividad" data-es-title="Dia del Mar" data-en-title="Sea Day" data-ay-title="Quta Uru">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5fGx-QNwWEvNxFoQ1yLIm81HHnTaDXrpjQ&s" alt="dia del mar">
+        <h3>Dia del Mar</h3>
+        <span class="fecha">23 MAR</span>
+      </a>
+      <a href="actividad 5.html" class="actividad" data-es-title="Dia del Niño" data-en-title="Children's Day" data-ay-title="Wawanakan urupa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI6BxDOaxd5eZYSgWHoIHOFRTQ1psRtOdQ3A&s" alt="dia del niño">
+        <h3>Dia del Niño</h3>
+        <span class="fecha">12 ABR</span>
+      </a>
+      <a href="actividad 6.html" class="actividad" data-es-title="Dia de la Madre" data-en-title="Mother's Day" data-ay-title="Tayka Urupa">
+        <img src="https://www.defensoria.gob.bo/uploads/images/11f90562b1c331bc9ac41268fba8dff1.jpeg" alt="dia de la madre">
+        <h3>Dia de la Madre</h3>
+        <span class="fecha">27 MAY</span>
+      </a>
+      <a href="actividad 7.html" class="actividad" data-es-title="Dia del Maestro" data-en-title="Teacher's Day" data-ay-title="Yatichirinakan Urupa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDdTII10-RkI5b3f7ysPBgyVKRJCv5RAayIg&s" alt="dia del maestro">
+        <h3>Dia del Maestro</h3>
+        <span class="fecha">6 JUN</span>
+      </a>
+      <a href="actividad 8.html" class="actividad" data-es-title="Aniversario de la Provincia Manco Kapac" data-en-title="Anniversary of the Manco Kapac Province" data-ay-title="Provincia Manco Kapac ukan mara phuqhawipa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI4mg0GATh6vjeWHUo5qJiy0C8ti1pq-uoQA&s" alt="aniversario de la provincia manco kapac">
+        <h3>Aniversario de la Provincia Manco Kapac</h3>
+        <span class="fecha">6 JUN</span>
+      </a>
+      <a href="actividad 9.html" class="actividad" data-es-title="Aniversario del Departamento de La Paz" data-en-title="Anniversary of the Department of La Paz" data-ay-title="Departamento de La Paz ukan mara phuqhawipa">
+        <img src="https://comunidadescolar.com.bo/wp-content/uploads/2018/07/LaPazIllimani-700x438.jpg" alt="aniversario del departamento de la paz">
+        <h3>Aniversario del Departamento de La Paz</h3>
+        <span class="fecha">16 JUL</span>
+      </a>
+      <a href="actividad 10.html" class="actividad" data-es-title="Dia de la Independencia de Bolivia" data-en-title="Bolivia's Independence Day" data-ay-title="Bolivia markan Independencia urupa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5jAwYfaTRvKouJG5DWUNYcS-blW_36SWNIA&s" alt="dia de la independencia de bolivia">
+        <h3>Dia de la Independencia de Bolivia</h3>
+        <span class="fecha">6 AGO</span>
+      </a>
+      <a href="actividad 11.html" class="actividad" data-es-title="Dia de la Bandera" data-en-title="Flag Day" data-ay-title="Bandera Uru">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAXGnLrx7RvzQGd0NxeJ_LJkpMHNHtWGNTjA&s" alt="dia de la bandera">
+        <h3>Dia de la Bandera</h3>
+        <span class="fecha">17 AGO</span>
+      </a>
+      <a href="actividad 12.html" class="actividad" data-es-title="Dia del Estudiante" data-en-title="Student's Day" data-ay-title="Yatiqirinakan Urupa">
+        <img src="https://www.ds-lapaz.edu.bo/wp-content/uploads/2021/11/70341705_2792338754109540_4299650279231455232_n-1024x585.jpg" alt="dia del estudiante">
+        <h3>Dia del Estudiante</h3>
+        <span class="fecha">21 SEP</span>
+      </a>
+      <a href="actividad 13.html" class="actividad" data-es-title="Expo Feria" data-en-title="Expo Fair" data-ay-title="Expo Feria ukax mä jach’a uñacht’äwiwaa">
+        <img src="https://transturin.com/wp-content/uploads/2020/11/2expo.jpg" alt="expo feria">
+        <h3>Expo Feria</h3>
+        <span class="fecha">SEP</span>
+      </a>
+      <a href="actividad 14.html" class="actividad" data-es-title="Concurso de Bandas" data-en-title="Band Competition" data-ay-title="Banda ukan atipt’asiwipa">
+        <img src="https://www.tarija.gob.bo/images/noticias/2023/agosto/210823_Gobernador_destac_Concurso_Nacional_de_Bandas_por_el_importante_movimiento_econmico_generado.jpg" alt="concurso de bandas">
+        <h3>Concurso de Bandas</h3>
+        <span class="fecha">OCT</span>
+      </a>
+      <a href="actividad 15.html" class="actividad" data-es-title="Dia de los Muertos/Todos Santos" data-en-title="Day of the Dead/All Saints' Day" data-ay-title="Jiwatanakan Urupa/Taqi Santunakan Urupa">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIEHd2VFeayJz2uea6_i_xvFroN1eeTVb_8Q&s" alt="dia de los muertos/todos santos">
+        <h3>Dia de los Muertos/Todos Santos</h3>
+        <span class="fecha">2 NOV</span>
+      </a>
+    </div>
+    <button class="carousel-btn next">&#10095;</button>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsDG_8cnrstvmcm6bz_FT7UkpC2mlcjJPjpA&s" alt="Colegio Copacabana">
+  <div class="texto">
+    <h2 data-es="Sobre Nosotros" data-en="About us" data-ay="Jiwasat parltʼañäni">Sobre Nosotros</h2>
+    <p data-es="La Unidad Educativa Técnico Humanístico Copacabana es una institución educativa comprometida con la formación integral de niños, niñas y jóvenes, combinando la excelencia académica con la formación en valores humanos, técnicos y científicos. Ubicada en el corazón del municipio de Copacabana, La Paz – Bolivia, nuestra unidad educativa se ha consolidado como un referente de calidad, innovación y compromiso con el desarrollo de la comunidad.
+Desde su fundación, nuestro colegio se ha propuesto brindar una educación inclusiva, participativa y de calidad, orientada a fortalecer las capacidades intelectuales, emocionales y sociales de nuestros estudiantes. Creemos firmemente que la educación es el pilar del progreso y que, a través de ella, es posible construir una sociedad más justa, equitativa y solidaria.
+En la Unidad Educativa Técnico Humanístico Copacabana, el proceso de enseñanza-aprendizaje se desarrolla bajo un enfoque técnico y humanístico, que busca formar personas competentes tanto en el campo del conocimiento como en la práctica. Por ello, combinamos la formación académica tradicional con la educación técnica, preparando a nuestros estudiantes para enfrentar los retos del mundo moderno con habilidades prácticas, pensamiento crítico y compromiso ético.
+Nuestro plantel docente está conformado por profesionales altamente capacitados, comprometidos con la excelencia educativa y la innovación pedagógica. Cada maestro y maestra fomenta el respeto, la creatividad y el trabajo colaborativo, motivando a los estudiantes a desarrollar su máximo potencial en un ambiente de confianza y acompañamiento.
+aestructura adecuada y en constante mejora, con aulas amplias, talleres técnicos, laboratorios, biblioteca, áreas deportivas y espacios culturales que favorecen el aprendizaje integral. Asimismo, implementamos el uso de tecnologías de la información y comunicación (TIC) para fortalecer las competencias digitales de nuestros estudiantes, promoviendo el uso responsable de las herramientas tecnológicas.
+Nuestra institución impulsa además actividades extracurriculares y proyectos comunitarios, que buscan formar ciudadanos responsables, críticos y solidarios con su entorno. Promovemos la cultura, el arte, el deporte y la educación ambiental como pilares esenciales para el desarrollo de una personalidad equilibrada y consciente de los desafíos del siglo XXI.
+El lema que guía nuestro trabajo es “Saber, hacer y ser para servir”, reflejando nuestra misión de educar con sentido humano y visión transformadora. En la Unidad Educativa Técnico Humanístico Copacabana, cada estudiante es protagonista de su propio aprendizaje, y cada logro individual representa un avance para toda la comunidad educativa." 
+data-en="The Copacabana Technical and Humanistic Educational Unit is an educational institution committed to the holistic development of children and young people, combining academic excellence with training in human, technical, and scientific values. Located in the heart of the municipality of Copacabana, La Paz, Bolivia, our school has established itself as a benchmark for quality, innovation, and commitment to community development.
+Since its founding, our school has been dedicated to providing an inclusive, participatory, and high-quality education, focused on strengthening the intellectual, emotional, and social capacities of our students. We firmly believe that education is the cornerstone of progress and that, through it, it is possible to build a more just, equitable, and supportive society.
+At the Copacabana Technical and Humanistic Educational Unit, the teaching and learning process is developed under a technical and humanistic approach, which aims to develop competent individuals in both the field of knowledge and practice. Therefore, we combine traditional academic training with technical education, preparing our students to face the challenges of the modern world with practical skills, critical thinking, and ethical commitment.
+Our teaching staff is comprised of highly qualified professionals committed to educational excellence and pedagogical innovation. Each teacher fosters respect, creativity, and collaborative work, motivating students to develop their full potential in an environment of trust and support.We have adequate and constantly improving infrastructure, with spacious classrooms, technical workshops, laboratories, a library, sports areas, and cultural spaces that foster holistic learning. We also implement the use of information and communication technologies (ICTs) to strengthen our students' digital skills, promoting the responsible use of technological tools.
+Our institution also promotes extracurricular activities and community projects that aim to develop responsible, critical, and socially conscious citizens. We promote culture, art, sports, and environmental education as essential pillars for developing a balanced personality aware of the challenges of the 21st century.
+The motto that guides our work is Knowledge, skills, and being to serve, reflecting our mission to educate with a humanistic approach and a transformative vision. At the Copacabana Technical and Humanistic Educational Unit, each student is the protagonist of their own learning, and every individual achievement represents progress for the entire educational community." 
+data-ay="Unidad Educativa Técnica y Humanística Copacabana ukaxa mä yatichawi institución ukawa, ukaxa wakicht’atawa taqpacha wawanakaru ukhamaraki waynanakaru, ukaxa mayachasiwa excelencia académica ukampi yatichawi jaqinakaru, técnicos ukhamaraki científicos ukanakaru. Copacabana municipio, La Paz, Bolivia markan chuymapan jikxatasi, jiwasan yatiqañ utax mä chimpunakjamaw utt’asiwayi, suma, machaq lurawinakataki, ayllunakan nayrar sartañapataki.
+Jiwasan yatiqañ utax utt’asitapatpachaw mä yatichäw taqinitak, chikancht’asis, ukat jach’a yatichäwinak churañatakiw ch’amanchasi, ukax yatiqirinakasan capacidades intelectuales, emocionales ukat sociales ukanakar ch’amanchañatakiw ch’amanchasi. Yatichäwix nayrar sartañan qala esquinapawa, ukat uka tuqiw mä juk’amp chiqaparu, chiqaparu, ukat yanapt’ir marka utt’ayañax wakisispa sasaw wali ch’amampiw amuyapxtanxa.
+Unidad Educativa Técnica y Humanística Copacabana uksanxa, yatichawi ukhamaraki yatiqaña lurawixa lurasiwa mä técnica ukhamaraki humanística ukanakampi, ukaxa amtampiwa ch’amanchañataki suma jaqinakaru yatiñanaka ukhamaraki lurawi tuqina. Ukatwa, nayra yatichäwinak académico ukamp yatichäwinak técnica ukamp mayachthapipxta, yatiqirinakasarux jichha pachan jan walt’awinakapar saykatañatakiw wakicht’apxta, yatiñanakampi, amuyt’awinakampi, ukhamarak compromiso ético ukamp.
+Jiwasana yatichirinakaxa wali yatxatata profesionales ukanakampiwa utt’ayata, jupanakaxa yatichawi tuqita ukhamaraki innovación pedagógica ukanakampiwa ch’amanchasipxi. Sapa yatichirix respeto, creatividad ukat mayacht’asis irnaqañ ch’amanchaski, yatiqirinakarux taqpach ch’amap uñstayañatakiw ch’amancharaki, mä chiqan atinisiñamp yanapt’añampi.
+Jiwasax infraestructura ukax suma ukat sapa kutiw juk’amp sumaptaski, jach’a yatiqañ utanaka, talleres técnicos, laboratorios, biblioteca, áreas deportivas ukat espacios culturales ukanakaw utji, ukax yatiqañ utanakaruw ch’amanchapxi. Ukhamaraki, tecnologías de información y comunicación (TIC) uka apnaqawi phuqhapxta, yatiqirinakasan digital ukan yatiñanakapar ch’amanchañataki, herramientas tecnológicas ukanakan suma apnaqawip ch’amanchañataki.
+Jiwasan institución ukax actividades extracurriculares ukat proyectos comunitarios ukanakaruw ch’amancharaki, ukax markachirinakarux responsables, criticos, ukhamarak socialmente conscientes ukanakar uñstayañ amtampiw ch’amancharaki. Jiwasax cultura, arte, deportes ukat medio ambiente tuqit yatichäwinak ch’amanchapxtanwa, ukax pilares esenciales ukhamawa, mä personalidad equilibrada uñstayañataki, ukax 21n pachan jan walt’awinakapat yatxatatawa.
+Jiwasan lurawinakasarux irpki uka lema ukax Yatiñanaka, yatiñanaka, ukat luqtañatakïña ukawa, ukax jaqirjam yatichañ amtäwisa ukat mayjt’ayir uñjäwimp uñacht’ayi. Unidad Educativa Técnica y Humanística Copacabana uksanxa, sapa yatiqirixa jupanakana yatiqawipana protagonista ukhamawa, ukatxa sapa mayni lurawixa taqpacha yatichawi markataki nayraru sartawi uñacht’ayi.">
+      La Unidad Educativa Técnico Humanístico Copacabana es una institución educativa comprometida con la formación integral de niños, niñas y jóvenes, combinando la excelencia académica con la formación en valores humanos, técnicos y científicos. Ubicada en el corazón del municipio de Copacabana, La Paz – Bolivia, nuestra unidad educativa se ha consolidado como un referente de calidad, innovación y compromiso con el desarrollo de la comunidad.
+        <br></br>
+        Desde su fundación, nuestro colegio se ha propuesto brindar una educación inclusiva, participativa y de calidad, orientada a fortalecer las capacidades intelectuales, emocionales y sociales de nuestros estudiantes. Creemos firmemente que la educación es el pilar del progreso y que, a través de ella, es posible construir una sociedad más justa, equitativa y solidaria.
+        <br></br>
+        En la Unidad Educativa Técnico Humanístico Copacabana, el proceso de enseñanza-aprendizaje se desarrolla bajo un enfoque técnico y humanístico, que busca formar personas competentes tanto en el campo del conocimiento como en la práctica. Por ello, combinamos la formación académica tradicional con la educación técnica, preparando a nuestros estudiantes para enfrentar los retos del mundo moderno con habilidades prácticas, pensamiento crítico y compromiso ético.
+        <br></br>
+        Nuestro plantel docente está conformado por profesionales altamente capacitados, comprometidos con la excelencia educativa y la innovación pedagógica. Cada maestro y maestra fomenta el respeto, la creatividad y el trabajo colaborativo, motivando a los estudiantes a desarrollar su máximo potencial en un ambiente de confianza y acompañamiento.
+        <br></br>
+        Contamos con infraestructura adecuada y en constante mejora, con aulas amplias, talleres técnicos, laboratorios, biblioteca, áreas deportivas y espacios culturales que favorecen el aprendizaje integral. Asimismo, implementamos el uso de tecnologías de la información y comunicación (TIC) para fortalecer las competencias digitales de nuestros estudiantes, promoviendo el uso responsable de las herramientas tecnológicas.
+        <br></br>
+        Nuestra institución impulsa además actividades extracurriculares y proyectos comunitarios, que buscan formar ciudadanos responsables, críticos y solidarios con su entorno. Promovemos la cultura, el arte, el deporte y la educación ambiental como pilares esenciales para el desarrollo de una personalidad equilibrada y consciente de los desafíos del siglo XXI.
+        <br></br>
+        El lema que guía nuestro trabajo es “Saber, hacer y ser para servir”, reflejando nuestra misión de educar con sentido humano y visión transformadora. En la Unidad Educativa Técnico Humanístico Copacabana, cada estudiante es protagonista de su propio aprendizaje, y cada logro individual representa un avance para toda la comunidad educativa.
+    </p>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section id="ubicacion">
+  <h2 id="ubicacion-titulo" data-es="Ubicación" data-en="Location" data-ay="Uta">Ubicación</h2>
+  <p id="ubicacion-texto" data-es="Calle Junín, Copacabana – La Paz, Bolivia" data-en="Junín Street, Copacabana – La Paz, Bolivia" data-ay="Junín jach’a markan, Copacabana – La Paz, Bolivia">Calle Junín, Copacabana – La Paz, Bolivia</p>
+  <iframe src="https://www.google.com/maps?q=calle+Junin,+Unidad+Educativa+Copacabana&output=embed"></iframe>
+</section>
+
+<footer>
+  <p id="footer-texto" data-es="© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados" data-en="© 2025 Copacabana Technical Humanistic Educational Unit | All rights reserved" data-ay="© 2025 Copacabana Yatichawi Uta Técnica Humanística | Sapa mä qillqata uñacht’ayiwa">© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados</p>
+</footer>
+
+<a href="https://wa.me/59171969398?text=¡Hola! Quisiera saber más sobre la Unidad Educativa Copacabana." class="whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+  // CAMBIO DE IDIOMA
+  const languageSelect = document.getElementById("language");
+  languageSelect.addEventListener("change", (e) => {
+    const lang = e.target.value;
+    document.querySelectorAll("[data-es]").forEach(el => {
+      const key = lang === "es" ? "es" : lang === "en" ? "en" : "ay";
+      if(el.dataset[key]) el.textContent = el.dataset[key];
+    });
+    // Cambiar títulos de actividades
+    document.querySelectorAll(".actividad").forEach(act => {
+      const key = lang === "es" ? "esTitle" : lang === "en" ? "enTitle" : "ayTitle";
+      act.querySelector("h3").textContent = act.dataset[key];
+    });
+  });
+
+  // CARRUSEL FUNCIONAL
+  const carousel = document.getElementById("carousel");
+  const prevBtn = document.querySelector(".prev");
+  const nextBtn = document.querySelector(".next");
+
+  prevBtn.addEventListener("click", () => {
+    const card = carousel.querySelector(".actividad");
+    const cardStyle = window.getComputedStyle(card);
+    const cardWidth = card.offsetWidth + parseInt(cardStyle.marginRight);
+    carousel.scrollBy({ left: -cardWidth, behavior: "smooth" });
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const card = carousel.querySelector(".actividad");
+    const cardStyle = window.getComputedStyle(card);
+    const cardWidth = card.offsetWidth + parseInt(cardStyle.marginRight);
+    carousel.scrollBy({ left: cardWidth, behavior: "smooth" });
+  });
+
+  // 🌐 Cambio de idioma global y persistente
+    function cambiarIdioma(idioma) {
+      document.querySelectorAll("[data-es]").forEach(el => {
+        if (el.getAttribute(`data-${idioma}`)) {
+          el.textContent = el.getAttribute(`data-${idioma}`);
+        }
+      });
+      localStorage.setItem("idiomaSeleccionado", idioma);
+    }
+
+</script>
+</body>
+</html>

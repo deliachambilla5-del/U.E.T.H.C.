@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expo Feria - Unidad Educativa Copacabana</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8fafc;
+      color: #1f2a44;
+    }
+
+    header {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      background-color: #2b3a5b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    nav a, .lang-select {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      transition: background 0.3s;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    nav a:hover, .lang-select:hover {
+      background-color: #d4af37;
+      color: #1f2a44;
+      border-radius: 6px;
+    }
+
+    main {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    main img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #1f2a44;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    footer {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Expo Feria - Unidad Educativa Técnico Humanístico Copacabana</h1>
+  </header>
+
+  <nav>
+    <a href="index.html" id="nav-inicio">🏠 Inicio</a>
+    <select class="lang-select" id="language">
+      <option value="es">🇧🇴 Español</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ay">🇧🇴 Aymara</option>
+    </select>
+  </nav>
+
+  <main>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBPkJ-IRCZJAt8kbwgTdyFK5TalEkjaAXf6Q&s" alt="Expo Feria">
+    <h2 id="titulo-actividad">Expo Feria</h2>
+    <p id="texto-actividad">
+      La expoferia del colegio copacabana consiste en que cada grado por aulas presentan en general una materia y los estudiantes exponen sobre esta, demostrando cuanto conocimiento se ha adquisido de la materia durante la gestion escolar. 
+    </p>
+  </main>
+
+  <footer>
+    <p id="footer-texto">© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // 🗂️ Traducciones
+    const translations = {
+      es: {
+        titulo: "Expo Feria - Unidad Educativa Técnico Humanístico Copacabana",
+        "nav-inicio": "🏠 Inicio",
+        "titulo-actividad": "Expo Feria",
+        "texto-actividad": "La expoferia del colegio copacabana consiste en que cada grado por aulas presentan en general una materia y los estudiantes exponen sobre esta, demostrando cuanto conocimiento se ha adquisido de la materia durante la gestion escolar.",
+        "footer-texto": "© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados"
+      },
+      en: {
+        titulo: "Expo Fair - Copacabana Technical Humanistic Educational Unit",
+        "nav-inicio": "🏠 Home",
+        "titulo-actividad": "Expo Fair",
+        "texto-actividad": "The Copacabana school expo consists of each grade, by classroom, presenting a subject in general, and the students give presentations on this subject, demonstrating how much knowledge they have acquired on the subject during the school year.",
+        "footer-texto": "© 2025 Copacabana Technical Humanistic Educational Unit | All rights reserved"
+      },
+      ay: {
+        titulo: "Expo Feria ukax mä jach’a uñacht’äwiwaa - Copacabana Técnica Humanística Yatichawi Uta",
+        "nav-inicio": "🏠 Qalltaña",
+        "titulo-actividad": "Expo Feria ukax mä jach’a uñacht’äwiwaa",
+        "texto-actividad": "Copacabana yatiqañ utan expo ukax sapa grado, yatiqañ utarjama, mä yatichäw taqpach uñacht’ayaña, ukatx yatiqirinakax uka tuqit uñacht’äwinak churapxi, yatiqañ marax qawqha yatiñanakas uka tuqit jikxatapxi uk uñacht’ayañataki.",
+        "footer-texto": "© 2025 Copacabana Técnica Humanística Yatichawi Uta | Taqpach ch’amanani"
+      }
+    };
+
+    const languageSelect = document.getElementById("language");
+
+    // 🔄 Detectar idioma guardado y aplicarlo
+    const savedLang = localStorage.getItem("selectedLanguage") || "es";
+    languageSelect.value = savedLang;
+    applyLanguage(savedLang);
+
+    // 📦 Guardar idioma al cambiar
+    languageSelect.addEventListener("change", (e) => {
+      const lang = e.target.value;
+      localStorage.setItem("selectedLanguage", lang);
+      applyLanguage(lang);
+    });
+
+    // 🔤 Función para cambiar idioma
+    function applyLanguage(lang) {
+      for (const id in translations[lang]) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = translations[lang][id];
+      }
+      document.title = translations[lang].titulo;
+    }
+  </script>
+</body>
+</html>

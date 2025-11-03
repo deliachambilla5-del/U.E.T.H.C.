@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dia del Estudiante - Unidad Educativa Copacabana</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f8fafc;
+      color: #1f2a44;
+    }
+
+    header {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      background-color: #2b3a5b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    nav a, .lang-select {
+      color: white;
+      text-decoration: none;
+      padding: 10px 16px;
+      transition: background 0.3s;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1em;
+    }
+
+    nav a:hover, .lang-select:hover {
+      background-color: #d4af37;
+      color: #1f2a44;
+      border-radius: 6px;
+    }
+
+    main {
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    main img {
+      width: 100%;
+      max-width: 700px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      color: #1f2a44;
+      font-size: 2em;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    footer {
+      background-color: #1f2a44;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      main {
+        padding: 40px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="titulo">Dia del Estudiante - Unidad Educativa Técnico Humanístico Copacabana</h1>
+  </header>
+
+  <nav>
+    <a href="index.html" id="nav-inicio">🏠 Inicio</a>
+    <select class="lang-select" id="language">
+      <option value="es">🇧🇴 Español</option>
+      <option value="en">🇬🇧 English</option>
+      <option value="ay">🇧🇴 Aymara</option>
+    </select>
+  </nav>
+
+  <main>
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeSkgtTom_aaw_D5Ey_KILqI4L95Ol-SQLDA&s" alt="Dia del Estudiante">
+    <h2 id="titulo-actividad">Dia del Estudiante</h2>
+    <p id="texto-actividad">
+      Este dia es celebrado a todos los estudiantes primero desde un acto civico dedicado a los estudiantes donde los maestros presentan danzas, numeros teatrales y juegos recreativos para los estudiantes. Tambien se prepara lo que es un bautizo a los estudiantes de primero de secundaria, dandoles la vienvenida a su primer año de secundaria, y finalmente los maestros dan regalos a sus estudiantes.
+    </p>
+  </main>
+
+  <footer>
+    <p id="footer-texto">© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    // 🗂️ Traducciones
+    const translations = {
+      es: {
+        titulo: "Dia del Estudiante - Unidad Educativa Técnico Humanístico Copacabana",
+        "nav-inicio": "🏠 Inicio",
+        "titulo-actividad": "Dia del Estudiante",
+        "texto-actividad": "Este dia es celebrado a todos los estudiantes primero desde un acto civico dedicado a los estudiantes donde los maestros presentan danzas, numeros teatrales y juegos recreativos para los estudiantes. Tambien se prepara lo que es un bautizo a los estudiantes de primero de secundaria, dandoles la vienvenida a su primer año de secundaria, y finalmente los maestros dan regalos a sus estudiantes.",
+        "footer-texto": "© 2025 Unidad Educativa Técnico Humanístico Copacabana | Todos los derechos reservados"
+      },
+      en: {
+        titulo: "Student's Day - Copacabana Technical Humanistic Educational Unit",
+        "nav-inicio": "🏠 Home",
+        "titulo-actividad": "Student's Day",
+        "texto-actividad": "This day is celebrated with a civic ceremony dedicated to all first-year students, where teachers present dances, theatrical performances, and recreational games. A symbolic initiation ceremony is also held for the first-year secondary students, welcoming them to their first year of secondary school. Finally, the teachers give gifts to their students.",
+        "footer-texto": "© 2025 Copacabana Technical Humanistic Educational Unit | All rights reserved"
+      },
+      ay: {
+        titulo: "Yatiqirinakan Urupa - Copacabana Técnica Humanística Yatichawi Uta",
+        "nav-inicio": "🏠 Qalltaña",
+        "titulo-actividad": "Yatiqirinakan Urupa",
+        "texto-actividad": "Aka uruxa mä ceremonia cívica ukampiwa amtapxi, ukaxa taqpacha nayrïri mara yatiqirinakataki, ukanxa yatichirinakaxa thuqt’awinaka, teatro uñacht’awinaka, ukhamaraki kusist’aña anatt’awinaka uñacht’ayapxi. Ukhamarakiw mä ceremonia simbólica de iniciación ukax secundaria nayrïr mara yatiqirinakatakix lurasiraki, ukax secundaria ukan nayrïr maraparuw katuqapxi. Tukuyañatakix yatichirinakax yatiqirinakaparux regalonak churapxi.",
+        "footer-texto": "© 2025 Copacabana Técnica Humanística Yatichawi Uta | Taqpach ch’amanani"
+      }
+    };
+
+    const languageSelect = document.getElementById("language");
+
+    // 🔄 Detectar idioma guardado y aplicarlo
+    const savedLang = localStorage.getItem("selectedLanguage") || "es";
+    languageSelect.value = savedLang;
+    applyLanguage(savedLang);
+
+    // 📦 Guardar idioma al cambiar
+    languageSelect.addEventListener("change", (e) => {
+      const lang = e.target.value;
+      localStorage.setItem("selectedLanguage", lang);
+      applyLanguage(lang);
+    });
+
+    // 🔤 Función para cambiar idioma
+    function applyLanguage(lang) {
+      for (const id in translations[lang]) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = translations[lang][id];
+      }
+      document.title = translations[lang].titulo;
+    }
+  </script>
+</body>
+</html>
